@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Biogeografia de Ilhas | Ciência Makers</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="simulation-header">
+        <div class="container container-flex">
+            <a href="https://cienciamakers.com.br/simulacoes" class="back-link"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+            <h1 class="sim-title">Biogeografia de Ilhas</h1>
+            <div class="stats-simple">
+                <span id="species-count-badge" class="badge">Espécies: 0</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="sim-main container">
+        <div class="sim-layout">
+            <!-- Sidebar Controls -->
+            <aside class="controls-panel">
+                <div class="control-group">
+                    <label for="island-size">Tamanho da Ilha</label>
+                    <input type="range" id="island-size" min="20" max="150" value="80">
+                    <div class="range-labels">
+                        <span>Pequena</span>
+                        <span>Grande</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="island-distance">Distância do Continente</label>
+                    <input type="range" id="island-distance" min="50" max="400" value="200">
+                    <div class="range-labels">
+                        <span>Perto</span>
+                        <span>Longe</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="sim-speed">Velocidade da Simulação</label>
+                    <input type="range" id="sim-speed" min="1" max="10" value="5">
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-reset" class="btn btn-secondary"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
+                    <button id="btn-pause" class="btn btn-primary"><i class="fa-solid fa-pause"></i> Pausar</button>
+                </div>
+
+                <div class="theory-box">
+                    <h3>Teoria de Equilíbrio</h3>
+                    <p>O número de espécies é o ponto onde as taxas de <strong>Imigração</strong> (vinda do continente) e <strong>Extinção</strong> (vinda da ilha) se cruzam.</p>
+                </div>
+            </aside>
+
+            <!-- Main Simulation View -->
+            <section class="visualizer">
+                <div class="canvas-container" id="container-canvas">
+                    <canvas id="simCanvas"></canvas>
+                    <div class="mainland-label">Continente</div>
+                    <div class="island-label" id="label-island">Ilha</div>
+                </div>
+
+                <div class="charts-panel">
+                    <canvas id="balanceChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
